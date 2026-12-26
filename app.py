@@ -68,6 +68,19 @@ Transferentropie messen **Vorhersagbarkeit**, keine Wirkung.
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/gleichlauf-der-haelt-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Zwei Kurven wandern Woche für Woche. Manche Paare laufen nur zufällig eine Weile nebeneinander, andere hängen zusammen wie Mensch und Hund an einer dehnbaren Leine: Wird der **Abstand** groß, wird er wieder kleiner. Die Demo erfindet beide Fälle, sie kennt also die richtige Antwort, und prüft, welche Tests sie finden.
+
+Außerdem fragt sie, **wer wem folgt**, was verloren geht, wenn man nur die Änderungen von Woche zu Woche vergleicht, und ob die eine Kurve hilft, die andere vorherzusagen. Eine gute Vorhersage ist dabei noch **keine Ursache**: Eine verborgene dritte Größe, die die eine Kurve früher erreicht als die andere, kann denselben Eindruck erzeugen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/gleichlauf-der-haelt-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert es", expanded=True):
     st.markdown(
         r"""
@@ -281,6 +294,29 @@ st.caption("Alle Daten sind simuliert; die Welten sind eine Modellwahl, kein Bef
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/gleichlauf-der-haelt-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind zwei Wochenreihen $x_1,\dots,x_T$ und $y_1,\dots,y_T$. Gesucht ist, ob ihr Abstand immer wieder zurückgezogen wird (Kointegration), welche Reihe sich dabei anpasst und ob die Vergangenheit der einen die andere vorherzusagen hilft.
+
+| Symbol | Bedeutung |
+|---|---|
+| $T$ | Zahl der Wochen je Reihe |
+| $z_t$ | Abstand $y_t - \beta x_t$ |
+| $\beta$ | Faktor, mit dem $x_t$ in den Abstand eingeht |
+| $a$ | Anpassungstempo: Anteil des Abstands, der im Mittel je Woche abgebaut wird |
+| $s$ | Anteil der Anpassung, den $y$ übernimmt (1: nur $y$, 0: nur $x$) |
+| $\gamma$ | kurzfristige Kopplung: Teil des Zufallsstoßes von $x$, der $y$ in derselben Woche bewegt |
+| $\hat u_t$ | Rest der Regression von $y$ auf $x$, der geschätzte Abstand |
+| $\gamma_{DF}$ | Koeffizient im Dickey–Fuller-Test (nicht die kurzfristige Kopplung $\gamma$) |
+| $F,\ n$ | Teststatistik des Granger-Tests und Zahl der Wochen in seiner Regression |
+| $c$ | Kopplung der gekoppelten Reihen: Wirkung von $x$ der Vorwoche auf $y$ |
+| $k$ | Zahl der Klassen beim Plug-in-Schätzer |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/gleichlauf-der-haelt-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Zwei Reihen $x_t, y_t$ mit dem **Abstand** $z_t = y_t - \beta x_t$. In der Fehlerkorrektur-Welt gilt mit dem Anpassungstempo $a$, dem Anteil $s$, mit dem sich $y$ anpasst, und der
