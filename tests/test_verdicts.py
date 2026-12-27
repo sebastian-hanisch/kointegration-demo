@@ -39,6 +39,13 @@ def test_adaptation_verdict_names_who_adapts():
     assert "keiner" in ev.verdict_adapt(_ecm(ty=-1.96, tx=1.96))[1] and "y passt sich an" in ev.verdict_adapt(_ecm(ty=-1.9601, tx=1.0))[1]       # |t| > 1,96 strikt
 
 
+def test_adaptation_verdict_without_adaptation_names_no_adapter_and_no_leader():
+    quiet = ev.verdict_adapt(_ecm(a=0.0, ty=-1.0, tx=1.0))[1]
+    assert "wahr: a = 0, keine der beiden Reihen passt sich an." in quiet and "nur y passt sich an" not in quiet and "führt" not in quiet and "Fehlalarm" not in quiet
+    alarm = ev.verdict_adapt(_ecm(a=0.0, ty=-2.5, tx=1.0))[1]
+    assert alarm.endswith("Was hier „signifikant“ ist, ist ein Fehlalarm.") and "führt" not in alarm
+
+
 def test_difference_verdict_depends_on_the_short_term_coupling():
     kind, text = ev.verdict_difference(_ecm(gamma=0.0, r_diff=0.08, sig_diff=False))
     assert "r = 0,08, nicht signifikant." in text and "bei einer Beziehung ohne kurzfristige Kopplung sehen sie wenig, am wenigsten, wenn sich nur ein Partner anpasst." in text

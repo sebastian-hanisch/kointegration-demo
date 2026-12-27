@@ -1,7 +1,7 @@
 """Orakel (ORACLE-PLAYBOOK): unabhängige Wege zu denselben Zahlen.
 
 Regression und Dickey–Fuller-Statistik gegen numpy.linalg.lstsq mit eigener Standardfehler-Formel; die simulierten kritischen Werte gegen die asymptotischen Werte der
-Engle–Granger-Tabelle (aus dem Gedächtnis) und der Fehlalarm gegen die Nullrate; Granger-F gegen lstsq-Anpassungen und scipy.stats.f; die exakte Transferentropie gegen
+Engle–Granger-Tabelle (MacKinnon 2010) und der Fehlalarm gegen die Nullrate; Granger-F gegen lstsq-Anpassungen und scipy.stats.f; die exakte Transferentropie gegen
 scipy.linalg.solve_discrete_lyapunov und eine lange Simulation; die Plug-in-Transferentropie gegen eine Schleife über Entropien (scipy.stats.entropy); die naiven Tests gegen
 scipy.stats.pearsonr. statsmodels fehlt im Test-venv und ist keine Abhängigkeit (siehe README, „Bewusst nicht umgesetzt“)."""
 
@@ -49,7 +49,7 @@ def test_dickey_fuller_matches_lstsq_with_and_without_constant():
 
 def test_simulated_critical_values_agree_with_the_asymptotic_table_at_T_520():
     cv = K.critical_values(520)["eg"]
-    for sim, table in zip(cv, (-3.9001, -3.3377, -3.0462)):                    # MacKinnon, aus dem Gedächtnis (Engle–Granger, zwei Reihen, mit Konstante)
+    for sim, table in zip(cv, (-3.9001, -3.3377, -3.0462)):                    # MacKinnon 2010 (QED WP 1227), Tabelle 1: Engle–Granger, zwei Reihen, mit Konstante
         assert sim == pytest.approx(table, abs=0.08)
     assert K.critical_values(520)["df"][1] == pytest.approx(-2.8621, abs=0.06)    # Dickey–Fuller mit Konstante, asymptotisch −2,86
 

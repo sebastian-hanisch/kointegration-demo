@@ -122,6 +122,22 @@ def test_claim_readme_numbers_in_the_text(grid):
         assert text in README, (name, text)
 
 
+def test_claim_readme_plug_in_and_permutation_numbers_with_coupling():
+    """Zwei README-Zahlen, die nicht im Raster stehen: mittlere Plug-in-TE (T = 100) und Teststärke des Permutationstests (T = 104), Kopplung 0,2, k = 3, je 4 Seeds mal 250 Paare."""
+    def pairs(T):
+        for seed in C.GRID_SEEDS:
+            x, y = K.make_coupled(250, T, 0.2, ev.VRng(seed))
+            yield seed, x, y
+
+    plug = np.mean([K.te_plugin(x[i], y[i], 3) for _, x, y in pairs(100) for i in range(len(x))])
+    assert f"nur bei {_c(plug, 4)}" in README
+    found = []
+    for seed, x, y in pairs(104):
+        rng = ev.VRng(seed + 1000003)
+        found += [K.te_permutation(x[i], y[i], 3, C.PERMUTATIONS, rng)[1] <= C.ALPHA for i in range(len(x))]
+    assert C.PERMUTATIONS == 199 and f"in {_p(np.mean(found))} von 1 000 Paaren" in README
+
+
 def test_claim_the_headline_findings_hold_in_the_grid(grid):
     p = {(c["T"], c["a"]): c for c in grid["power"]}
     assert p[(104, 0.0)]["naive"] > 0.7 and p[(104, 0.0)]["eg"] < 0.07 and p[(104, 0.2)]["naive"] > 0.99 and 0.5 < p[(104, 0.2)]["eg"] < 0.75

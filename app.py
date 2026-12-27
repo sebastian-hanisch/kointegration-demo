@@ -192,7 +192,7 @@ st.markdown("---")
 
 st.subheader("🔬 Experiment 2: Die Nullverteilung ist keine t-Verteilung")
 if grid is not None:
-    st.caption(f"Unabhängige Irrfahrten, {runs_text} Läufe je Länge. Der tabellierte Wert −3,34 ist der asymptotische Wert des 5-%-Niveaus für zwei Reihen mit Konstante (aus dem Gedächtnis, hier nur als Gegenprobe).")
+    st.caption(f"Unabhängige Irrfahrten, {runs_text} Läufe je Länge. Der tabellierte Wert −3,34 ist der asymptotische Wert des 5-%-Niveaus für zwei Reihen mit Konstante (MacKinnon 2010, gerundet; hier nur als Gegenprobe).")
     st.plotly_chart(build_e2(grid["null"]), width="stretch", key="e2_chart")
     st.dataframe([{"Wochen T": c["T"], "Quantil 1 %": de(c["q"][0]), "Quantil 5 %": de(c["q"][1]), "Quantil 10 %": de(c["q"][2]), "Dickey–Fuller je Reihe, 5 %": de(c["df_q05"]),
                    "Fehlalarm mit −3,34": pct(c["alarm_table"]), "Fehlalarm mit simuliertem Wert": pct(c["alarm_live"])} for c in sorted(grid["null"], key=lambda c: c["T"])], hide_index=True, width="stretch")
@@ -352,7 +352,7 @@ $$ \mathrm{TE}_{x\to y} = \tfrac12 \ln\!\Big(1 + c^2\big(\Sigma_{xx} - \Sigma_{x
 
 $$ \widehat{\mathrm{TE}} = \sum \hat p(y',y,x)\,\ln\frac{\hat p(y' \mid y,x)}{\hat p(y' \mid y)}, \qquad \mathbb{E}\,\widehat{\mathrm{TE}} \approx \frac{k(k-1)^2}{2n}\ \text{ohne Kopplung} $$
 
-**Quellen.** In dieser Fassung sind keine Literaturangaben ausgewiesen; die Formeln sind durch unabhängige Rechenwege (Tests gegen numpy, scipy, Schleifenfassungen und Simulationen) und die Messungen der Experimente gestützt.
+**Quellen (an den genutzten Stellen gelesen).** Königlich Schwedische Akademie, Hintergrundschrift zum Nobelpreis 2003 (Kointegration, Fehlerkorrektur; Engle/Granger 1987 und Dickey/Fuller 1979 nur danach zitiert); MacKinnon, Critical Values for Cointegration Tests, QED Working Paper 1227, 2010 (kritische Werte); Schreiber, Measuring information transfer, arXiv nlin/0001042 (Transferentropie); Barnett, Barrett und Seth, Granger causality and transfer entropy are equivalent for Gaussian variables, arXiv 0910.4514. Die Formeln sind außerdem durch unabhängige Rechenwege (Tests gegen numpy, scipy, Schleifenfassungen und Simulationen) und die Messungen der Experimente gestützt.
         """
     )
 

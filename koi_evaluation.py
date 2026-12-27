@@ -285,8 +285,10 @@ def verdict_adapt(a: Analysis):
     s, ex = a.settings, a.extra
     ay, ax = abs(ex["t_alpha_y"]) > C.Z_ADAPT, abs(ex["t_alpha_x"]) > C.Z_ADAPT
     who = "y passt sich an" if ay and not ax else "x passt sich an" if ax and not ay else "beide passen sich an" if ay and ax else "keiner passt sich nachweisbar an"
-    return "info", (f"Fehlerkorrektur: {who} (t für α_y {de(ex['t_alpha_y'])}, für α_x {de(ex['t_alpha_x'])}); wahr: {C.SHARES[s.share]}, Tempo {de(s.a)}. "
-                    "Der Partner, der sich nicht anpasst, führt; bei kurzen Reihen ist diese Richtung unscharf.")
+    head = f"Fehlerkorrektur: {who} (t für α_y {de(ex['t_alpha_y'])}, für α_x {de(ex['t_alpha_x'])}); "
+    if s.a == 0:                                                                                     # ohne Anpassung gibt es weder Anpassenden noch Führenden
+        return "info", head + "wahr: a = 0, keine der beiden Reihen passt sich an." + (" Was hier „signifikant“ ist, ist ein Fehlalarm." if ay or ax else "")
+    return "info", head + f"wahr: {C.SHARES[s.share]}, Tempo {de(s.a)}. Der Partner, der sich nicht anpasst, führt; bei kurzen Reihen ist diese Richtung unscharf."
 
 
 def verdict_difference(a: Analysis):
