@@ -1,7 +1,7 @@
 """Gleichlauf, der hält: Kointegration und gerichtete Abhängigkeit - interaktive Konzept-Demo
 Sebastian Hanisch - Operations Research und Machine Learning
 
-Elftes Stück der Korrelations-Reihe. Zwei Wochenreihen in drei Welten mit bekannter Wahrheit: Fehlerkorrektur (Irrfahrten mit gemeinsamem Abstand), gekoppelte stationäre Reihen und eine verzögerte
+Elftes Stück der Korrelations-Reihe. Zwei Wochenreihen in drei Welten mit bekannter Wahrheit: Fehlerkorrektur (wandernde Reihen mit gemeinsamem Abstand), gekoppelte stationäre Reihen und eine verzögerte
 gemeinsame Ursache. Engle-Granger-Test mit simulierten kritischen Werten, Fehlerkorrektur (wer passt sich an), Test auf die Differenzen, Granger-F und Transferentropie (gaußsch, Plug-in).
 
 Lauffähig mit: streamlit run app.py
@@ -87,7 +87,7 @@ with st.expander("So funktioniert es", expanded=True):
 | Begriff | Was er hier bedeutet |
 |---|---|
 | **Irrfahrt, Einheitswurzel** | Eine Reihe, die sich von selbst nirgends hinzieht: jede Woche kommt eine Neuerung dazu. Der **Dickey–Fuller-Test** fragt, ob sie doch zurückgezogen wird (stationär). |
-| **Kointegration, Abstand** | Zwei Irrfahrten x und y sind kointegriert, wenn der **Abstand** z = y − β x stationär ist: sie wandern zusammen. Das **Anpassungstempo** a sagt, wie schnell der Abstand zurückgezogen wird (a = 0: keine Anpassung; mit γ = 0 unabhängig). |
+| **Kointegration, Abstand** | Zwei wandernde Reihen x und y (mit Einheitswurzel) sind kointegriert, wenn der **Abstand** z = y − β x stationär ist: sie wandern zusammen. Das **Anpassungstempo** a sagt, wie schnell der Abstand zurückgezogen wird (a = 0: keine Anpassung; mit γ = 0 unabhängig). |
 | **Engle–Granger-Test** | Regression von y auf x, dann Dickey–Fuller-Test am Rest. Die **kritischen Werte** kommen aus einer Simulation unabhängiger Irrfahrten mit genau dieser Wochenzahl: die t-Verteilung gilt hier nicht. |
 | **Fehlerkorrektur** | Wer zieht den Abstand zurück? Regression von Δy und Δx auf den Rest der Vorwoche: y, x oder beide. Der Partner, der sich nicht anpasst, führt. |
 | **Test auf die Differenzen** | Das Gegenmittel aus Stück 4: er sieht die Bewegung **derselben Woche** und verliert die langfristige Beziehung. |
@@ -106,7 +106,7 @@ with st.sidebar:
     sidebar_presets()  # Schnellstart oben, das aktive Preset ist hervorgehoben
     st.header("⚙️ Einstellungen")
     st.markdown("**Welt**")
-    world = st.selectbox("Welt", list(C.WORLDS), format_func=C.WORLDS.get, key="world_select", help="Fehlerkorrektur: zwei Irrfahrten mit gemeinsamem Abstand. Gekoppelt: x wirkt auf y. Verzögerte Ursache: eine verborgene Reihe, x wirkt nie auf y.")
+    world = st.selectbox("Welt", list(C.WORLDS), format_func=C.WORLDS.get, key="world_select", help="Fehlerkorrektur: zwei wandernde Reihen mit gemeinsamem Abstand. Gekoppelt: x wirkt auf y. Verzögerte Ursache: eine verborgene Reihe, x wirkt nie auf y.")
     t = st.select_slider("Wochen T", options=C.T_OPTIONS, key="t_select", help="Länge der Reihen. Die kritischen Werte werden für genau dieses T simuliert.")
     st.markdown("**Fehlerkorrektur**")
     a_ = st.slider("Anpassungstempo a", *bounds("a_slider"), step=0.05, key="a_slider", format="%.2f", help="0 = keine Anpassung (mit γ = 0 unabhängige Irrfahrten); je größer, desto schneller wird der Abstand zurückgezogen (Autokorrelation 1 − a).")

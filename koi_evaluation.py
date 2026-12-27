@@ -91,8 +91,8 @@ def _analyse_ecm(s: Settings, x: np.ndarray, y: np.ndarray) -> Analysis:
     rows = [
         Row("naive", "Naiver Test auf r (Werte)", float(r[0]), None, "signifikant" if sig[0] else "nicht signifikant", "Beziehung vorhanden" if related else "keine Beziehung"),
         Row("diff", "Test auf r der Differenzen", float(rd[0]), None, "signifikant" if sigd[0] else "nicht signifikant", f"kurzfristige Kopplung γ = {de(s.gamma, 1)}"),
-        Row("df_x", "Dickey–Fuller x (Einheitswurzel?)", df_x, df_cut, "stationär" if df_x < df_cut else "wandert (Einheitswurzel nicht abgelehnt)", "wandert (Irrfahrt)"),
-        Row("df_y", "Dickey–Fuller y (Einheitswurzel?)", df_y, df_cut, "stationär" if df_y < df_cut else "wandert (Einheitswurzel nicht abgelehnt)", "wandert (Irrfahrt)"),
+        Row("df_x", "Dickey–Fuller x (Einheitswurzel?)", df_x, df_cut, "stationär" if df_x < df_cut else "wandert (Einheitswurzel nicht abgelehnt)", "wandert (Einheitswurzel)"),
+        Row("df_y", "Dickey–Fuller y (Einheitswurzel?)", df_y, df_cut, "stationär" if df_y < df_cut else "wandert (Einheitswurzel nicht abgelehnt)", "wandert (Einheitswurzel)"),
         Row("eg", "Engle–Granger (Abstand stationär?)", float(t_eg[0]), eg_cut, "kointegriert" if t_eg[0] < eg_cut else "keine Beziehung nachweisbar", "kointegriert" if related else "nicht kointegriert"),
         Row("beta", "β̂ der Regression y auf x", float(b[0]), None, "–", f"β = {de(s.beta, 1)}"),
         Row("alpha_y", "Anpassung von y (α̂_y)", float(ay[0]), None, "y passt sich an" if abs(ty[0]) > C.Z_ADAPT else "y passt sich nicht an", f"α_y = {de(true_y + 0.0)}"),
